@@ -690,6 +690,18 @@ static const rdata_t nsd_s09_rdata =
     0x00, 0x01, 0x00, 0x03, 2, 'h', '2',
     0x00, 0x07, 0x00, 0x12, '/', 'd', 'n', 's', '-', 'q', 'u', 'e', 'r', 'y', '{', 0xc3, 0xa9, '?', 'd', 'n', 's', '}');
 
+// no-default-alpn at the end bug
+static const char nsd_s10_text[] =
+  PAD("s10     SVCB   0 . alpn=\"dot\" port=853 no-default-alpn");
+
+static const rdata_t nsd_s10_rdata =
+  RDATA(
+    0x00, 0x00, // priority
+    0x00, // target
+    0x00, 0x01, 0x00, 0x04, 3, 'd', 'o', 't', // alpn="dot"
+    0x00, 0x02, 0x00, 0x00, // no-default-alpn
+    0x00, 0x03, 0x00, 0x02, 0x03, 0x55); // port=853
+
 // From RFC9540 Section 4.1
 static const char ohttp_s1_text[] =
   PAD("ohttp-s1 HTTPS 1 . ( alpn=h2 ohttp )");
@@ -963,6 +975,7 @@ static const test_t tests[] = {
   { false, ZONE_TYPE_HTTPS, 0, nsd_s06_text, &nsd_s06_rdata },
   { false, ZONE_TYPE_HTTPS, 0, nsd_s08_text, &nsd_s08_rdata },
   { false, ZONE_TYPE_HTTPS, 0, nsd_s09_text, &nsd_s09_rdata },
+  { false, ZONE_TYPE_SVCB, 0, nsd_s10_text, &nsd_s10_rdata },
   { false, ZONE_TYPE_HTTPS, 0, ohttp_s1_text, &ohttp_s1_rdata },
   { false, ZONE_TYPE_HTTPS, 0, ohttp_s2_text, &ohttp_s2_rdata },
   { false, ZONE_TYPE_SVCB, 0, ohttp_s3_text, &ohttp_s3_rdata },

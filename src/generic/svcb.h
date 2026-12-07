@@ -928,7 +928,7 @@ static really_inline int32_t parse_svc_param(
       return 0;
     case 1: // void parameter with value
       assert(token);
-      SEMANTIC_ERROR(parser, "%s with value in %s", NAME(field), NAME(type));
+      SEMANTIC_ERROR(parser, "%s with value in %s", NAME(param), NAME(type));
       if (unlikely(!token->length))
         return 0;
       break;
@@ -940,12 +940,12 @@ static really_inline int32_t parse_svc_param(
         return 0;
       break;
     case 4: // parameter without value
-      SEMANTIC_ERROR(parser, "%s without value in %s", NAME(field), NAME(type));
+      SEMANTIC_ERROR(parser, "%s without value in %s", NAME(param), NAME(type));
       return 0;
     case 5: // parameter with value
       assert(token);
       if (unlikely(!token->length))
-        SEMANTIC_ERROR(parser, "%s without value in %s", NAME(field), NAME(type));
+        SEMANTIC_ERROR(parser, "%s without value in %s", NAME(param), NAME(type));
       break;
   }
 
@@ -1116,7 +1116,7 @@ static really_inline int32_t parse_svc_params(
       // do not overwrite existing data
       memmove(rdata_view.limit + ZONE_BLOCK_SIZE, octets, length);
       if ((code = parse_svc_param(
-           parser, type, field, key, param, param->parse, &rdata_view, token)))
+           parser, type, field, key, param, param->parse, &rdata_view, value)))
         return code;
       assert(rdata_view.octets < rdata_view.limit);
       memmove(rdata_view.octets, rdata_view.limit + ZONE_BLOCK_SIZE, length);
