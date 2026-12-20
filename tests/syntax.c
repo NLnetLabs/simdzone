@@ -1526,3 +1526,40 @@ void small_text_blocks_overflow(void** state)
 
   free(zone);
 }
+
+/*!cmocka */
+void comment_escaped_newline(void** state)
+{
+  /* A backslash has no special meaning inside a comment, so it must not
+   * escape the newline that terminates the comment. */
+  static const char valid[] =
+    PAD("x. IN TXT \"a\"\n"
+        "; comment ending in backslash\\\n"
+        "\n"
+        "y. IN TXT \"b\"\n");
+  static const char invalid[] =
+    PAD("x TXT(;\\\n\nx");
+  static uint8_t origin[] = { 0 };
+  zone_parser_t parser;
+  zone_name_buffer_t name;
+  zone_rdata_buffer_t rdata;
+  zone_buffers_t buffers = { 1, &name, &rdata };
+  zone_options_t options;
+  int32_t result;
+  (void) state;
+
+  memset(&options, 0, sizeof(options));
+  options.accept.callback = contiguous_escaped_start_cb;
+  options.origin.octets = origin;
+  options.origin.length = sizeof(origin);
+  options.default_ttl = 3600;
+  options.default_class = ZONE_CLASS_IN;
+
+  result = zone_parse_string(&parser, &options, &buffers, valid,
+    strlen(valid), NULL);
+  assert_int_equal(result, ZONE_SUCCESS);
+
+  result = zone_parse_string(&parser, &options, &buffers, invalid,
+    strlen(invalid), NULL);
+  assert_int_equal(result, ZONE_SYNTAX_ERROR);
+}

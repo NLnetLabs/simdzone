@@ -172,6 +172,10 @@ static really_inline void scan(parser_t *parser, block_t *block)
     parser->file->state.in_quoted = (uint64_t)((int64_t)block->in_quoted >> 63);
     block->in_comment ^= prefix_xor(block->comment);
     parser->file->state.in_comment = (uint64_t)((int64_t)block->in_comment >> 63);
+
+    // escape sequences have no meaning in comments, so a backslash does not
+    // escape the newline that terminates a comment
+    block->escaped &= ~(block->comment & block->newline);
   } else {
     block->in_quoted ^= prefix_xor(block->quoted);
     parser->file->state.in_quoted = (uint64_t)((int64_t)block->in_quoted >> 63);
