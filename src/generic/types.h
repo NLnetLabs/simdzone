@@ -1150,7 +1150,7 @@ static int32_t parse_eid_rdata(
   int32_t code;
   const rdata_info_t *fields = type->rdata.fields;
 
-  if ((code = parse_base16_sequence(parser, type, &fields[1], rdata, token)) < 0)
+  if ((code = parse_base16_sequence(parser, type, &fields[0], rdata, token)) < 0)
     return code;
   return check_eid_rr(parser, type, rdata);
 }
